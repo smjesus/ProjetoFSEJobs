@@ -1,6 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+/**
+ * Projeto:  FSE Jobs  -  Organizador de Trabalhos no FSE
+ * 
+ * Gerente:  Sergio Murilo  -  smurilo at GMail
+ * Data:     Belo Horizonte/MG  -  2025
+ * Equipe:   Murilo, Victor, Allan
  */
 package br.com.aeroceti.fsejobs.configuracoes;
 
@@ -11,8 +14,10 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 /**
- *
- * @author smurilo
+ * Esta classe configura uma Thread para metodos Assincronos.
+ * 
+ * @author Sergio Murilo - smurilo at Gmail.com
+ * @version 1.0
  */
 @Configuration
 @EnableAsync
@@ -29,3 +34,4 @@ public class AsyncConfig {
     }
 
 }
+/*                    End of Class                                            */

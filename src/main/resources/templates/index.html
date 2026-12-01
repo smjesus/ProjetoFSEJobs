@@ -54,6 +54,7 @@
                     <div class="p-t-13 p-b-9">
                         <p class="m-0 pt-4 text-center">&copy; <span id="current-year"></span> AeroCETI - <span th:text="#{index.copyright}" />.</p>
                         <p class="m-0 pt-0 text-center"><a href="https://github.com/smjesus/ProjetoFSEJobs" target="_blank">FSE Jobs on GitHUB</a></p>
+                        <p class="m-0 pt-0 text-center" th:text="${@environment.getProperty('application.version')}" />
                     </div>
 
                 </form>

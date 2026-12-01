@@ -53,6 +53,8 @@ public class RotasDeTrabalho {
     @Column(name = "destino",  length = 5)
     private String destino;
     
+    private String distancia = "000";
+    
     private int totalItensJobsTo = 0;
     
     private double valorTotalJobsTo = 0d;
@@ -125,6 +127,14 @@ public class RotasDeTrabalho {
 
     public String getDestino() {
         return destino;
+    }
+
+    public void setDistancia(String distancia) {
+        this.distancia = distancia;
+    }
+
+    public String getDistancia() {
+        return distancia;
     }
 
     /**

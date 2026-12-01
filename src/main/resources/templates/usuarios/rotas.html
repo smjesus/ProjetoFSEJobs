@@ -14,16 +14,16 @@
     <!-- Full Page Device -->
     <div id="page-container" class="container-fluid page-wrapper">
         <!-- CONTEUDO DA PAGINA  -->
-        <div id="content-wrap">
+        <div id="content-wrap" class="container-fluid">
             <!--  MENU DO SISTEMA  -->
             <div th:insert="~{modulos/fragmento-sistema-menu :: navbar-menusistema}"></div>
             
             <!--  AREA DO CONTEUDO DINAMICO  -->
-            <section class="d-flex align-items-center pt-4">
-                <div class="col inner-box pt-4">
+            <section class="col d-flex align-items-center pt-4">
+                <div class="col pt-4">
                     
                     <!-- Titulo da pagina e botões principais  -->
-                    <div class="d-flex align-items-center text-white pt-4">
+                    <div class="d-flex align-items-center text-white pt-4 mx-auto" style="width: 80%;">
                         <div style="flex: 0 0 70%;">
                             <br/><h1 th:text="#{rotas.list}">&nbsp;</h1>
                         </div>
@@ -44,12 +44,13 @@
                         </div>
                     </div>
 
-                    <table class="table-responsive table-striped fseCard">
+                    <table class="table table-striped fseCard  mx-auto" style="width: 80%;">
                         <thead>
                             <tr>
                                 <th th:text="#{rotas.table.owner}"      style="width: 20%;" sec:authorize="hasAuthority('Administrador')" ></th>
                                 <th th:text="#{rotas.table.origem}"      ></th>
                                 <th th:text="#{rotas.table.destino}"     ></th>
+                                <th th:text="#{rotas.table.distancia}"   ></th>
                                 <th th:text="#{rotas.table.totalPax}"    ></th>
                                 <th th:text="#{rotas.table.totalMoney}"  ></th>
                                 <th th:text="#{rotas.table.totalPax2}"   ></th>
@@ -59,13 +60,14 @@
                         </thead>
                         <tbody>
                             <tr th:if="${colecao.empty}">
-                                    <td colspan="7" th:text="#{rotas.no}" sec:authorize="!hasAuthority('Administrador')" ></td>
-                                    <td colspan="8" th:text="#{rotas.no}" sec:authorize="hasAuthority('Administrador')" ></td>
+                                    <td colspan="8" th:text="#{rotas.no}" sec:authorize="!hasAuthority('Administrador')" ></td>
+                                    <td colspan="9" th:text="#{rotas.no}" sec:authorize="hasAuthority('Administrador')" ></td>
                             </tr>
                             <tr th:each="tipo : ${colecao}">
                                 <td sec:authorize="hasAuthority('Administrador')"><span th:text="${tipo.usuario.nome}"></span></td>
                                 <td><span th:text="${tipo.origem}"></span></td>
                                 <td><span th:text="${tipo.destino}"></span></td>
+                                <td><span th:text="${tipo.distancia}"></span></td>
                                 <td>
                                     <span th:text="${tipo.totalItensJobsTo}"></span>&nbsp;PAX
                                     &nbsp;-&nbsp;<span th:text="${tipo.totalCargaJobsTo}"></span>&nbsp;(<span th:text="${tipo.quantidadeCarga}"></span>Kg)

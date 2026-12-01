@@ -16,7 +16,8 @@
 html, body {
   margin: 0;
   padding: 0;
-  height: 100%;
+    min-height: 100vh;
+    min-width: 100vw;  
   font-family: "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -33,7 +34,6 @@ body::before {
     background-repeat: no-repeat;
     background-position: center;
 }
-
 /* Container interno para distribuir itens */
 .container-fluid {
   width: 100%;
@@ -139,6 +139,31 @@ nav.navbar {
   margin-top: 0.3rem;
 }
 
+/* Remove a margem direita extra do link do avatar para não desalinhar o centro */
+.navbar-nav > li > .nav-link#navbarUserDropdown {
+  margin-right: 0;
+}
+
+/* Centraliza o dropdown do usuário exatamente abaixo do avatar/nome */
+.nav-item.dropdown .dropdown-menu.user-dropdown {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  min-width: 11rem; /* Largura equilibrada */
+}
+
+/* Garante espaçamento horizontal igual e texto centralizado nos itens */
+.user-dropdown .dropdown-item {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  text-align: center; /* Deixa o mesmo espaço visual na esquerda e na direita */
+}
+
+/* Oculta a setinha (caret) do dropdown do usuário */
+#navbarUserDropdown::after {
+  display: none;
+}
+
 /* Ao passar o mouse no navbar, estreita o corte */
 .navbar-red:hover .wrapper {
     color: black;
@@ -229,7 +254,7 @@ nav.navbar {
    Responsividade básica
    --------------------------- */
 @media (max-width: 991.98px) {
-  /* empilha itens se necessário - comportamento simples */
+/*   empilha itens se necessário - comportamento simples */
   .container-fluid { flex-wrap: wrap; gap: .5rem; }
   .navbar-nav { flex-wrap: wrap; gap: .25rem; }
   .navbar-brand { order: 0; }
@@ -243,17 +268,12 @@ nav.navbar {
   .wrapper { clip-path: polygon(100% 0, 100% 0, 100% 50%, 100% 100%, 100% 100%); }
 }
 
-
-.inner-box {
-    padding: 4em 8em;
-}
-
 .fseCard {
     border-radius: 14px;
     padding-top: 50px;
-    padding-right: 90px;
+    padding-right: 80%;
     padding-bottom: 50px;
-    padding-left: 90px;
+    padding-left: 80%;
     background: var(--Color-CustomOpacityWhite, rgba(255, 255, 255, 0.8));
     box-shadow: 0px 15px 30px 0px rgba(0, 0, 0, 0.1);
     --bs-table-bg: none;

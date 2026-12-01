@@ -7,13 +7,12 @@
  */
 package br.com.aeroceti.fsejobs.controladores;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-//import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
 /**
@@ -29,7 +28,7 @@ public class DashboardController {
     
     @GetMapping( {"/", "/login"} )
     public String getHomePage(HttpServletRequest request, Model model){
-        logger.info("Redirecionando view para pagina inicial do sistema (Login) ...");
+        logger.info("Redirecionando view para pagina do sistema (Login) ...");
         HttpSession session = request.getSession(false);
 
         if (session != null) {

@@ -12,25 +12,23 @@
     
 <body>    
     <!-- Full Page Device -->
-    <div id="page-container" class="page-wrapper">
+    <div id="page-container" class="container-fluid page-wrapper">
         <!-- CONTEUDO DA PAGINA  -->
-        <div id="content-wrap">
+        <div id="content-wrap" class="container">
             <!--  MENU DO SISTEMA  -->
             <div th:insert="~{modulos/fragmento-sistema-menu :: navbar-menusistema}"></div>
 
             <!--  AREA DO CONTEUDO DINAMICO  -->
-            <section class="d-flex align-items-center">
-                <div class="col inner-box">
+            <section class="d-flex align-items-center pt-4">
+                <div class="col pt-4">
                     
                     <!--    Titulo da Secao     -->
-                    <div class="d-flex align-items-center pt-4 text-white">
-                        <div style="flex: 0 0 70%;">
-                            <h1 th:text="#{index.form.edit}">&nbsp;</h1>
-                        </div>
+                    <div class="row pt-5 pb-2 text-white">
+                        <h1 th:text="#{index.form.edit}">&nbsp;</h1>
                     </div>
 
                     <!-- Mensagens de Erro -->
-                    <div class="alert alert-danger" th:if="${mensagem}">
+                    <div class="alert alert-success alert-dismissible fade show" th:if="${mensagem}">
                         <span th:text="${mensagem}"></span>
                     </div>
 

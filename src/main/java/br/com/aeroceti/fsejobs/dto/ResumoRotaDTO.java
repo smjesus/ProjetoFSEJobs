@@ -1,12 +1,17 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Record.java to edit this template
+/**
+ * Projeto:  FSE Jobs  -  Organizador de Trabalhos no FSE
+ * 
+ * Gerente:  Sergio Murilo  -  smurilo at GMail
+ * Data:     Balneario Camboriu/SC  -  2025
+ * Equipe:   Murilo, Victor
  */
 package br.com.aeroceti.fsejobs.dto;
 
 /**
+ * DTO para apresentar o resumo de uma Rota.
  *
- * @author smurilo
+ * @author Sergio Murilo - smurilo at Gmail.com
+ * @version 1.0
  */
 public class ResumoRotaDTO {
 
@@ -48,3 +53,4 @@ public class ResumoRotaDTO {
     }
 
 }
+/*                    End of Class                                            */

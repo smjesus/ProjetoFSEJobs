@@ -20,6 +20,7 @@ import br.com.aeroceti.fsejobs.servicos.I18nService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.error.ErrorController;
 
 /**
@@ -33,7 +34,9 @@ public class WebErrorController implements ErrorController {
 
     @Autowired
     private I18nService i18svc;
-    
+    @Value("${application.showIRLL}")
+    private boolean mostrarLongLog;
+
     Logger logger = LoggerFactory.getLogger(WebErrorController.class);
     
     @GetMapping("/error")
@@ -41,10 +44,19 @@ public class WebErrorController implements ErrorController {
         List<String> rotas = Arrays.asList("/usuario", "/rotas", "/dashboard");
         var mensagem1 = i18svc.buscarMensagem("error.all.page.1", locale);
         var mensagem2 = i18svc.buscarMensagem("error.all.page.2", locale);
-        logger.info("Tratamento de erro de requisicao vinda de " + request.getRemoteAddr() );
 
         Object httpStatus = request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);
         Object uri = request.getAttribute(RequestDispatcher.ERROR_REQUEST_URI);
+
+        int statusCode = httpStatus != null ? Integer.parseInt(httpStatus.toString()) : 0;
+        String solicitacao = uri != null ? uri.toString() : "N/A";
+        String fullUrl = request.getQueryString() != null ? solicitacao + "?" + request.getQueryString() : solicitacao ; 
+        
+        if( mostrarLongLog ) {
+            logger.info("Tratamento de erro: {} - Metodo: {} - URL: {} - IP: {} ", statusCode, request.getMethod(), fullUrl, request.getRemoteAddr() );
+        } else {
+            logger.info("Tratamento de erro {} do IP {}!", statusCode, request.getRemoteAddr() );
+        }
 
         if(httpStatus != null){
             int code = Integer.parseInt(httpStatus.toString());
@@ -70,6 +82,7 @@ public class WebErrorController implements ErrorController {
         model.addAttribute("errorPage1", mensagem1);
         model.addAttribute("errorPage2", mensagem2);
         model.addAttribute("errorOrigem", rotas.stream().anyMatch(uri.toString()::contains) ? "Dashboard" : "Public");
+        model.addAttribute("errorOrigem", mensagem1);
         model.addAttribute("errorType", "NOTFOUND");
         logger.info("Encaminhando para a pagina de erro ...");
         return new ModelAndView("error");

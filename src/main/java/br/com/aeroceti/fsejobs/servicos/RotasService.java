@@ -21,6 +21,7 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import br.com.aeroceti.fsejobs.componentes.UsuarioAutenticado;
+import br.com.aeroceti.fsejobs.dto.AirportDbResponse;
 import br.com.aeroceti.fsejobs.entidades.fse.assigments.AssignmentItems;
 import br.com.aeroceti.fsejobs.entidades.fse.IcaoJobsTo;
 import br.com.aeroceti.fsejobs.entidades.user.RotasDeTrabalho;
@@ -33,6 +34,7 @@ import java.util.concurrent.TimeUnit;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
+import org.springframework.web.client.RestClient;
 
 /**
  * Classe de SERVICOS para o objeto RotasDeServico.
@@ -53,6 +55,15 @@ public class RotasService {
     @Value("${application.show.parsexml}")
     private boolean showMatchXmlResults;
     
+    
+    private final RestClient restClient = RestClient.create();
+    
+    @Value("${airportdb.api.url}")
+    private String apiUrl;
+    @Value("${airportdb.api.token}")
+    private String apiToken;
+    
+    private final double RAIO_TERRA_NM = 3440.065;
     private final Logger logger = LoggerFactory.getLogger(RotasDeTrabalhoRepository.class);
 
     /**
@@ -114,6 +125,10 @@ public class RotasService {
      */
     public ResponseEntity<?> atualizarRota(RotasDeTrabalho rota) {
         logger.info("Persistindo a Rota do usuario (" + rota.getUsuario().getNome() + ") no banco de dados...");
+        if ("000".equals(rota.getDistancia())) {
+            String distanciaCalculada = obterDistanciaEntreAeroportos(rota.getOrigem(), rota.getDestino());
+            rota.setDistancia(distanciaCalculada);
+        }
         rotasRepository.save(rota);
         return new ResponseEntity<>("Preferencia Salva no Banco de Dados!", HttpStatus.OK);
     }    
@@ -229,5 +244,64 @@ public class RotasService {
         ));
     }
 
+    //  METODOS INTERNOS DO CONTROLLER
+    
+    private String obterDistanciaEntreAeroportos(String icaoOrigem, String icaoDestino) {
+        if (icaoOrigem == null || icaoDestino == null || icaoOrigem.isBlank() || icaoDestino.isBlank()) {
+            logger.info("ERRO de Processamento: Não recebeu dados válidos (TO/FROM).");
+            return "000";
+        }
+        logger.info("Buscando a distancia entre {} e {} ...", icaoOrigem, icaoDestino);
+
+        try {
+            AirportDbResponse origem = buscarAeroporto(icaoOrigem.trim().toUpperCase());
+            AirportDbResponse destino = buscarAeroporto(icaoDestino.trim().toUpperCase());
+
+            if (origem == null || destino == null ||
+                origem.latitudeDeg() == null || origem.longitudeDeg() == null ||
+                destino.latitudeDeg() == null || destino.longitudeDeg() == null) {
+                logger.info("ERRO de Processamento: Não recebeu dados válidos (LAT/LONG).");
+                return "000";
+            }
+
+            double distanciaNm = calcularHaversineNm(
+                    origem.latitudeDeg(), origem.longitudeDeg(),
+                    destino.latitudeDeg(), destino.longitudeDeg()
+            );
+
+            // Arredonda para o inteiro mais próximo e formata com no mínimo 3 dígitos (ex: 86 -> "086", 1250 -> "1250")
+            long distanciaArredondada = Math.round(distanciaNm);
+            return String.format("%03d", distanciaArredondada);
+
+        } catch (Exception e) {
+            logger.error("Erro ao calcular distância entre {} e {}: {}", icaoOrigem, icaoDestino, e.getMessage());
+            return "000";
+        }
+    }
+
+    private AirportDbResponse buscarAeroporto(String icao) {
+        logger.info("Obtendo a Lat/Long de {} ...", icao);
+        return restClient.get()
+                .uri(apiUrl + "{icao}?apiToken={token}", icao, apiToken)
+                .header("Connection", "close")
+                .retrieve()
+                .body(AirportDbResponse.class);
+    }
+
+    private double calcularHaversineNm(double lat1, double lon1, double lat2, double lon2) {
+        double phi1 = Math.toRadians(lat1);
+        double phi2 = Math.toRadians(lat2);
+        double dPhi = Math.toRadians(lat2 - lat1);
+        double dLambda = Math.toRadians(lon2 - lon1);
+
+        double a = Math.sin(dPhi / 2) * Math.sin(dPhi / 2)
+                + Math.cos(phi1) * Math.cos(phi2)
+                * Math.sin(dLambda / 2) * Math.sin(dLambda / 2);
+
+        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return RAIO_TERRA_NM * c;
+    }
+    
+    
 }
 /*                    End of Class                                            */

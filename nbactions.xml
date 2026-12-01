@@ -47,4 +47,13 @@
                 <netbeans.deploy.clientUrlPart>/</netbeans.deploy.clientUrlPart>
             </properties>
         </action>
+        <action>
+            <actionName>CUSTOM-Deploy FSEJobs on JingShan01</actionName>
+            <displayName>Deploy FSEJobs on JingShan01</displayName>
+            <goals>
+                <goal>clean</goal>
+                <goal>package</goal>
+                <goal>cargo:redeploy</goal>
+            </goals>
+        </action>
     </actions>

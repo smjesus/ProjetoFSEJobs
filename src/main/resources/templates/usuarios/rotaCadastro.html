@@ -12,15 +12,15 @@
     
 <body>    
     <!-- Full Page Device -->
-    <div id="page-container" class="page-wrapper">
+    <div id="page-container" class="container-fluid page-wrapper">
         <!-- CONTEUDO DA PAGINA  -->
-        <div id="content-wrap">
+        <div id="content-wrap" class="container">
             <!--  MENU DO SISTEMA  -->
             <div th:insert="~{modulos/fragmento-sistema-menu :: navbar-menusistema}"></div>
             
             <!--  AREA DO CONTEUDO DINAMICO  -->
             <section class="d-flex align-items-center pt-4">
-                <div class="col inner-box pt-4">
+                <div class="col pt-4">
                     
                     <!--    Titulo da Secao     -->
                     <div class="row pt-5 pb-2 text-white">

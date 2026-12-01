@@ -12,7 +12,7 @@
     <groupId>br.com.aeroceti</groupId>
     <artifactId>fsejobs</artifactId>
     <packaging>war</packaging>
-    <version>1.0.2025</version>
+    <version>2.0.2026</version>
         
     <name>Projeto FSEJobs</name>
     <description>Projeto para sintetizar trabalhos no FSE.</description>
@@ -21,11 +21,12 @@
         <springdoc.version>2.8.14</springdoc.version>
         <javajwt.version>4.5.0</javajwt.version>
         <json.version>20250517</json.version>
-        <maven.compiler.release>21</maven.compiler.release>
+        <maven.compiler.release>25</maven.compiler.release>
     </properties>
 
     <dependencies>
 
+        <!-- DEPENDENCIAS COMUNS AOS PROJETOS SPRING BOOT -  Smurilo/AeroCETI -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
@@ -69,40 +70,19 @@
             <artifactId>spring-security-test</artifactId>
             <scope>test</scope>
         </dependency>
-        <!--            <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-devtools</artifactId>
-            <scope>runtime</scope>
-            <optional>true</optional>
-        </dependency>-->
 
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
         </dependency>
-
-        <!--            <dependency>
-            <groupId>com.auth0</groupId>
-            <artifactId>java-jwt</artifactId>
-            <version>${javajwt.version}</version>
-        </dependency>-->
-
+        <!-- FINAL DAS DEPENDENCIAS COMUNS AOS PROJETOS SPRING BOOT           -->
+        
+        <!-- DEPENDENCIAS ESPECIFICAS PARA O FSE JOBS:                        -->
         <dependency>
             <groupId>org.json</groupId>
             <artifactId>json</artifactId>
             <version>${json.version}</version>
         </dependency>
-
-        <!--            <dependency>
-            <groupId>org.modelmapper</groupId>
-            <artifactId>modelmapper</artifactId>
-            <version>3.2.0</version>
-        </dependency>
-        <dependency>
-            <groupId>org.modelmapper</groupId>
-            <artifactId>modelmapper-module-record</artifactId>
-            <version>1.0.0</version>
-        </dependency>-->
 
         <dependency>
             <groupId>jakarta.xml.bind</groupId>
@@ -117,7 +97,8 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webflux</artifactId>
         </dependency>
-
+        <!-- FINAL DAS DEPENDENCIAS ESPECIFICAS DO FSE JOBS                   -->
+        
     </dependencies>
 
     <build>
@@ -129,13 +110,50 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.14.1</version>
+                <version>3.15.0</version>
                 <configuration>
                     <showDeprecation>true</showDeprecation>
                     <compilerArgument>-parameters</compilerArgument>
                     <debug>false</debug>
                 </configuration>
             </plugin>
+            <!-- Plugin para Deploy Remoto no Tomcat 11 -->
+            <plugin>
+                <groupId>org.codehaus.cargo</groupId>
+                <artifactId>cargo-maven3-plugin</artifactId>
+                <version>1.10.15</version>
+                
+                <dependencies>
+                    <dependency>
+                        <groupId>org.codehaus.cargo</groupId>
+                        <artifactId>cargo-core-container-tomcat</artifactId>
+                        <version>1.10.15</version>
+                    </dependency>
+                </dependencies>                
+                
+                <configuration>
+                    <container>
+                        <containerId>tomcat11x</containerId>
+                        <type>remote</type>
+                    </container>
+                    <configuration>
+                        <type>runtime</type>
+                        <properties>
+                            <cargo.remote.uri>${tomcat.docker.url}</cargo.remote.uri>
+                            <cargo.remote.username>${tomcat.docker.user}</cargo.remote.username>
+                            <cargo.remote.password>${tomcat.docker.pass}</cargo.remote.password>
+                        </properties>
+                    </configuration>
+                    <deployables>
+                        <deployable>
+                            <type>war</type>
+                            <properties>
+                                <context>/</context>
+                            </properties>
+                        </deployable>
+                    </deployables>
+                </configuration>
+            </plugin>            
         </plugins>
         <finalName>ROOT</finalName>
     </build>

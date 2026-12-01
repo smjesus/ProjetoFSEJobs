@@ -72,9 +72,9 @@ public class InicializadorApplicationData implements CommandLineRunner {
         permissao = permissaoSolicitada.get();
         if( permissao.getUsuarios().isEmpty() ) {
             // Nao tem administrador, cadastrando um 'default':
-            Optional userSolicitado = userRepository.findByEmail("smurilo@aeroceti.com.br");
+            Optional userSolicitado = userRepository.findByEmail("java@aeroceti.com.br");
             if (userSolicitado.isEmpty()) {
-                userAdmin.setEmail("smurilo@aeroceti.com.br");
+                userAdmin.setEmail("java@aeroceti.com.br");
                 userAdmin.setNome("Administrador do FSEJobs");
                 userAdmin.setEntidadeID(null);
                 logger.info("Sistema FSE-Jobs Inicializando (Criado Admin default) ... ");
@@ -83,7 +83,7 @@ public class InicializadorApplicationData implements CommandLineRunner {
             }
             userAdmin.setAtivo(true);
             userAdmin.setNivelAcesso(permissao);
-            userAdmin.setSenha( passwdEncoder.encode("admin-fsejobs") );
+            userAdmin.setSenha( passwdEncoder.encode("admin-java") );
             userRepository.save(userAdmin);
             logger.info("Sistema FSE-Jobs Inicializando ((Admin default configurado)!");            
         }

@@ -125,7 +125,6 @@ public class UsuarioService  implements UserDetailsService {
         return resposta;
     }
     
-    
     /**
      * Metodo para atualizar uma PREFERENCIA do Usuario na base de dados.
      *

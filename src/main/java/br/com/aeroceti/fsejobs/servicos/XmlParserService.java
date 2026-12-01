@@ -7,14 +7,14 @@
  */
 package br.com.aeroceti.fsejobs.servicos;
 
-import br.com.aeroceti.fsejobs.entidades.fse.assigments.AssignmentItems;
+import java.io.StringReader;
+import jakarta.xml.bind.Unmarshaller;
+import jakarta.xml.bind.JAXBException;
+import org.springframework.stereotype.Service;
 import br.com.aeroceti.fsejobs.entidades.fse.IcaoJobsTo;
 import br.com.aeroceti.fsejobs.repositorios.FseApiRepository;
-import jakarta.xml.bind.JAXBException;
-import jakarta.xml.bind.Unmarshaller;
-import java.io.StringReader;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import br.com.aeroceti.fsejobs.entidades.fse.assigments.AssignmentItems;
 
 /**
  * Servico para realizar o Parser do XML do FSEconomy.
