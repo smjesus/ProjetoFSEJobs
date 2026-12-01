@@ -93,8 +93,8 @@ Este projeto contou com a colaboração dos seguintes profissionais:
       </sub>
     </td>
     <td align="center">
-      <a href="#">
-        <img src="https://aeroceti.com.br/wp-content/uploads/Prancheta01.jpg" width="100px;" alt="Allan Castro Picture"/><br/>
+      <a href="https://github.com/allancastro-jesus">
+        <img src="https://avatars.githubusercontent.com/u/241645838?v=4" width="100px;" alt="Allan Castro Picture"/><br/>
       </a>
       <sub>
         <b>Allan Castro</b><br/>Designer<br/>Gráfico
